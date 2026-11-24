@@ -6,6 +6,9 @@ const pending = "To be announced";
 
 export default function EventPage({ event }: { event: EventDefinition }) {
   const accent = { "--event-accent": event.accentColor } as React.CSSProperties;
+  const registration = event.status === "closed"
+    ? <p>Registration closed</p>
+    : <Link href={`/events/${event.slug}/register`} className="button">Register for {event.name}</Link>;
   const facts = [
     ...(event.eventDate ? [["Date", event.eventDate]] : []),
     ["Eligibility", event.eligibility],
@@ -31,7 +34,7 @@ export default function EventPage({ event }: { event: EventDefinition }) {
             </div>
             <aside className="detail-card">
               <p className="text-sm leading-7 text-ink2">{event.hook}</p>
-              <Link href={`/events/${event.slug}/register`} className="button mt-8">Register for {event.name}</Link>
+              <div className="mt-8">{registration}</div>
             </aside>
           </div>
 
@@ -47,7 +50,7 @@ export default function EventPage({ event }: { event: EventDefinition }) {
           {event.id === "hackathon" && <Timeline id="event-timeline" items={event.timeline} />}
 
           <div className="mt-16">
-            <Link href={`/events/${event.slug}/register`} className="button">Register for {event.name}</Link>
+            {registration}
           </div>
         </div>
       </main>

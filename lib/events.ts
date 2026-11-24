@@ -1,9 +1,10 @@
-export type EventStatus = "open" | "closing-soon" | "full";
+export type EventStatus = "open" | "closing-soon" | "full" | "closed";
 
 export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
   open: "Registrations open",
   "closing-soon": "Closing soon",
   full: "Full",
+  closed: "Registration closed",
 };
 
 export type EventTimelineItem = {
@@ -120,7 +121,7 @@ export const EVENTS: EventDefinition[] = [
     maxTeamSize: 4,
     fee: "₹600 per team",
     prize: "₹40,000",
-    status: "open",
+    status: "closed",
     rules: [
       "Problem statements will be revealed on the event day.",
       "All code, system design, solutions, and ideas must be created by the team itself during the event.",

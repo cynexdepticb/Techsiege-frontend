@@ -7,6 +7,15 @@ import { getEvent } from "@/lib/events";
 export default function EventRegistrationRoute({ params }: { params: { slug: string } }) {
   const event = getEvent(params.slug);
   if (!event) notFound();
+  if (event.status === "closed") return (
+    <div className="detail-shell">
+      <SiteHeader />
+      <main className="container py-16">
+        <h1 className="section-title">{event.name} registration is closed</h1>
+        <Link href="/#events" className="page-link mt-6 inline-block">Browse other events</Link>
+      </main>
+    </div>
+  );
 
   return (
     <div className="detail-shell">
