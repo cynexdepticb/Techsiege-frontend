@@ -1,3 +1,4 @@
+export const HACKATHON_CLOSES_AT = Date.parse("2026-11-24T16:00:00+05:30");
 export type EventStatus = "open" | "closing-soon" | "full" | "closed";
 
 export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
@@ -121,7 +122,7 @@ export const EVENTS: EventDefinition[] = [
     maxTeamSize: 4,
     fee: "₹600 per team",
     prize: "₹40,000",
-    status: "closed",
+    get status(): EventStatus { return Date.now() >= HACKATHON_CLOSES_AT ? "closed" : "closing-soon"; },
     rules: [
       "Problem statements will be revealed on the event day.",
       "All code, system design, solutions, and ideas must be created by the team itself during the event.",

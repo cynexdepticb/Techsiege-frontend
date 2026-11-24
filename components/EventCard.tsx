@@ -44,7 +44,7 @@ export default function EventCard({ event }: { event: EventDefinition }) {
         <span className={"event-status event-status--" + event.status}>{EVENT_STATUS_LABELS[event.status]}</span>
         <div className="event-card-actions">
           <Link href={"/events/" + event.slug} className="event-card-action event-card-action--secondary">View details</Link>
-          <Link href={"/events/" + event.slug} className="event-card-action">Register</Link>
+          {event.status !== "closed" && <Link href={`/events/${event.slug}/register`} className="event-card-action">Register</Link>}
         </div>
       </footer>
     </article>

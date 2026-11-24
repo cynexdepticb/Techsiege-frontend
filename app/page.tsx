@@ -13,6 +13,8 @@ import {
 import SiteHeader from "@/components/SiteHeader";
 import { EVENTS, FEST } from "@/lib/events";
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   const [festName, festYear] = FEST.name.split(" ");
   return (
