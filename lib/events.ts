@@ -1,4 +1,4 @@
-export const HACKATHON_CLOSES_AT = Date.parse("2026-11-24T16:00:00+05:30");
+export const HACKATHON_CLOSES_AT = Date.parse("2026-11-25T13:30:00+05:30");
 export type EventStatus = "open" | "closing-soon" | "full" | "closed";
 
 export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {

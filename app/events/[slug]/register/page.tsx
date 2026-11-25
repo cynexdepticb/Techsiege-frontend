@@ -38,7 +38,7 @@ export default function EventRegistrationRoute({ params }: { params: { slug: str
             <section className="detail-card" aria-labelledby="registration-title">
               <h2 id="registration-title" className="section-title text-3xl">Registration</h2>
               <p className="mt-3 text-sm text-muted">Complete the team details, then submit your payment proof for verification.</p>
-              {event.slug === "hackathon" && <p>Registration closes on 24 November at 4:00 PM IST.</p>}
+              {event.slug === "hackathon" && <p>Registration closes on 25 November at 1:30 PM IST.</p>}
               <div className="mt-8"><EventRegistrationForm event={{ ...event }} /></div>
             </section>
           </div>
