@@ -49,12 +49,12 @@ export default function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <a href="/#events" className="button button--nav">
-            Register
+          <a href="/#schedule" className="button button--nav">
+            View schedule
           </a>
         </div>
 
-        {/* Mobile: hamburger + always-visible Register */}
+        {/* Mobile: hamburger + schedule link */}
         <div className="flex items-center gap-4 md:hidden">
           <button
             className="menu-button"
@@ -82,8 +82,8 @@ export default function SiteHeader() {
               hamburger
             )}
           </button>
-          <a href="/#events" className="button button--nav">
-            Register
+          <a href="/#schedule" className="button button--nav">
+            View schedule
           </a>
         </div>
 
@@ -104,11 +104,11 @@ export default function SiteHeader() {
             </Link>
           ))}
           <a
-            href="/#events"
+            href="/#schedule"
             className="button"
             onClick={() => setOpen(false)}
           >
-            Register
+            View schedule
           </a>
         </div>
       </nav>

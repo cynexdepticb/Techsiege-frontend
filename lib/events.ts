@@ -1,4 +1,3 @@
-export const HACKATHON_CLOSES_AT = Date.parse("2026-11-25T13:30:00+05:30");
 export type EventStatus = "open" | "closing-soon" | "full" | "closed";
 
 export const EVENT_STATUS_LABELS: Record<EventStatus, string> = {
@@ -90,14 +89,14 @@ export const FEST: FestDefinition = {
     { id: "day-2", label: "Day 2", date: "5 Dec", entries: [{ time: "10:30 AM", eventId: "ctf", activity: "CTF arena" }, { time: "10:30 AM", eventId: "circuit-breaker", activity: "Circuit Breaker arena" }, { time: "10:30 AM", eventId: "crack-the-code", activity: "Crack the Code arena" }, { time: "10:30 AM", eventId: "e-sports", activity: "E-sports arena" }] },
   ],
   faq: [
-    { question: "Can I join multiple events?", answer: "Yes, if the individual event schedules do not overlap. [CONFIRM] final scheduling before registering for more than one arena." },
-    { question: "Can students from other colleges participate?", answer: "Yes, registrations are open to students from other colleges. [CONFIRM] any event-specific eligibility notes in the mission brief." },
+    { question: "Can I join multiple events?", answer: "Registration is closed for all events. If you registered for multiple events, check the schedule for overlaps." },
+    { question: "Can students from other colleges participate?", answer: "Students from other colleges who registered can participate. Registration is now closed." },
     { question: "Is accommodation provided?", answer: "Accommodation is limited and allocated on a priority basis. Please contact the organisers for availability and further details." },
     { question: "Will there be certificates?", answer: "Yes. Certificates will be provided to participants." },
     { question: "What should I bring?", answer: "Bring your college ID card, laptop, charger, and any other essentials you need to work through the event without interruption." },
-    { question: "What if I do not have a team?", answer: "Make one. Collaborating with people brings out the best in us—find your crew and enter the arena together." },
+    { question: "What if I do not have a team?", answer: "Team registration is closed for this edition." },
     { question: "Are refreshments provided?", answer: "Yes. Refreshments will be provided during the fest." },
-    { question: "How do I pay?", answer: "Use the UPI QR code in the registration form, enter the transaction ID, and upload the payment receipt for verification." },
+    { question: "How do I pay?", answer: "Registration is closed. For questions about an existing payment, contact the organizers." },
   ],
 };
 
@@ -122,7 +121,7 @@ export const EVENTS: EventDefinition[] = [
     maxTeamSize: 4,
     fee: "₹600 per team",
     prize: "₹40,000",
-    get status(): EventStatus { return Date.now() >= HACKATHON_CLOSES_AT ? "closed" : "closing-soon"; },
+    status: "closed",
     rules: [
       "Problem statements will be revealed on the event day.",
       "All code, system design, solutions, and ideas must be created by the team itself during the event.",
@@ -170,7 +169,7 @@ export const EVENTS: EventDefinition[] = [
     maxTeamSize: 4,
     fee: "₹500 per team",
     prize: "₹25,000",
-    status: "open",
+    status: "closed",
     rules: [
       "This is a Jeopardy-style CTF: solve independent challenges, capture flags, and submit them on the official scoreboard.",
       "Only interact with targets, services, files, and infrastructure explicitly provided for this event. Do not attack the event platform, other teams, organisers, or any external system.",
@@ -274,7 +273,7 @@ export const EVENTS: EventDefinition[] = [
     maxTeamSize: 4,
     fee: "₹200 per team",
     prize: "₹5,000",
-    status: "open",
+    status: "closed",
     rules: [],
     judgingCriteria: [],
     timeline: [],

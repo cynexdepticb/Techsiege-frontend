@@ -29,8 +29,8 @@ export function ContactSection() {
 }
 
 export function HowItWorks() {
-  const links = ["#events", "#faq", "#events"];
-  return <section className="process-band" id="how-it-works"><div className="container"><ol className="process-list">{[["Pick", "Choose your arena.", "Find the challenge that matches your edge."], ["Read", "Understand the rules.", "Open an arena page for the full brief."], ["Enter", "Register for the event.", "Submit your roster and payment proof."]].map(([label, title, copy], index) => <li key={label} className="process-step"><Link href={links[index]} className="process-link"><span className="process-number">{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></Link></li>)}</ol></div></section>;
+  const links = ["#events", "#faq", "#schedule"];
+  return <section className="process-band" id="how-it-works"><div className="container"><ol className="process-list">{[["Pick", "Choose your arena.", "Find the challenge that matches your edge."], ["Read", "Understand the rules.", "Open an arena page for the full brief."], ["Attend", "Check the schedule.", "Find your event date and start time."]].map(([label, title, copy], index) => <li key={label} className="process-step"><Link href={links[index]} className="process-link"><span className="process-number">{String(index + 1).padStart(2, "0")}</span><h3>{title}</h3><p>{copy}</p></Link></li>)}</ol></div></section>;
 }
 
 export function SiteFooter() {

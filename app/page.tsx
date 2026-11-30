@@ -41,10 +41,10 @@ export default function HomePage() {
                     <span>{EVENTS.length} arenas</span>
                     <span>{FEST.prizePool} prize pool</span>
                   </div>
-                  <p className="hero-lead">{FEST.tagline}</p>
+                  <p className="hero-lead">Registration is closed for all five events.</p>
                   <div className="hero-actions">
                     <a href="#events" className="button">
-                      Select your arena
+                      Explore events
                     </a>
                     <a href="#schedule" className="button button--quiet">
                       View schedule
@@ -59,7 +59,7 @@ export default function HomePage() {
         <section id="events" className="section">
           <div className="container">
             <div className="section-heading">
-              <h2 className="section-title">Choose your arena.</h2>
+              <h2 className="section-title">Events.</h2>
               <p className="section-summary">
                 Five challenges. Five different ways to prove yourself.
               </p>
@@ -80,7 +80,7 @@ export default function HomePage() {
         <section className="section">
           <div className="container">
             <p className="closing-statement">
-              The arena is waiting. Pick your event and bring your people.
+              Find the schedule and details for your event.
             </p>
             <Link href="#events" className="button mt-8">
               View all missions
