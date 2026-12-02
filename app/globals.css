@@ -218,6 +218,62 @@ body { min-width: 0; }
 .status-message--success { border-color: var(--color-signal); color: var(--color-signal); }
 .status-message--error { border-color: var(--color-ember); color: var(--color-ember); }
 
+.portal-loading { display: grid; min-height: 70dvh; place-items: center; color: var(--color-muted); }
+.portal-login { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(20rem, .85fr); gap: var(--gap-columns); align-items: center; min-height: calc(100dvh - 80px); max-width: var(--container); margin-inline: auto; padding: var(--space-2xl) var(--gutter); }
+.portal-login-copy h1 { max-width: 13ch; margin-top: var(--space-md); color: var(--color-sun); font-size: var(--text-display-s); text-transform: uppercase; }
+.portal-login-copy > p:last-child { max-width: 54ch; margin-top: var(--space-lg); color: var(--color-ink-2); font-size: var(--text-lg); }
+.portal-login-form { display: grid; gap: var(--space-lg); padding: clamp(1.5rem, 4vw, 3rem); border: var(--rule-hair) solid var(--color-rule); border-top: 4px solid var(--color-signal); background: var(--color-paper-2); }
+.portal-login-form h2 { font-size: var(--text-2xl); }
+.portal-login-form > p { color: var(--color-muted); font-size: var(--text-sm); }
+.portal-login-form .field-label { display: grid; gap: var(--space-xs); }
+.portal-login-form .button { justify-self: start; }
+.portal-text-button { width: fit-content; padding: 0; border: 0; background: transparent; cursor: pointer; font: inherit; }
+.portal-layout { display: grid; grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr); align-items: start; max-width: var(--container); margin-inline: auto; padding: var(--space-xl) var(--gutter) var(--space-3xl); gap: var(--gap-columns); }
+.portal-team-panel { position: sticky; top: 6.5rem; display: grid; gap: var(--space-xl); min-height: 31rem; padding: var(--space-lg); border-top: 4px solid var(--color-signal); background: var(--color-paper-2); }
+.portal-team-panel h1 { margin-top: var(--space-sm); font-size: var(--text-2xl); }
+.portal-team-panel > div > p:last-child { margin-top: var(--space-sm); color: var(--color-muted); font-size: var(--text-sm); }
+.portal-code { color: var(--color-signal); font-family: var(--font-display); font-weight: 700; }
+.portal-team-panel dl { display: grid; gap: var(--space-md); margin: 0; }
+.portal-team-panel dl div { padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); }
+.portal-team-panel dt { color: var(--color-muted); font-size: var(--text-xs); }
+.portal-team-panel dd { margin: var(--space-xs) 0 0; color: var(--color-ink); font-size: var(--text-sm); }
+.portal-logout { align-self: end; justify-self: start; border: 0; background: none; cursor: pointer; padding: 0; }
+.portal-workspace { min-width: 0; }
+.portal-intro { padding: var(--space-lg) 0 var(--space-xl); }
+.portal-intro h2 { max-width: 16ch; margin-top: var(--space-sm); color: var(--color-sun); font-size: var(--text-section); }
+.portal-intro > p:last-child { max-width: 63ch; margin-top: var(--space-lg); color: var(--color-ink-2); }
+.portal-section { padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
+.portal-section-heading { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.portal-section-heading > span { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 2px solid var(--color-signal); color: var(--color-signal); font-family: var(--font-display); font-weight: 800; }
+.portal-section-heading h3 { font-size: var(--text-xl); }
+.portal-section-heading p { margin-top: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); }
+.problem-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-lg); }
+.problem-option { display: grid; grid-template-columns: 1.25rem minmax(0, 1fr); align-content: start; gap: var(--space-sm); min-height: 15rem; padding: var(--space-lg); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); cursor: pointer; }
+.problem-option input { margin-top: .25rem; accent-color: var(--color-signal); }
+.problem-option strong, .problem-option span, .problem-option small { grid-column: 2; }
+.problem-option strong { font-family: var(--font-display); font-size: var(--text-lg); line-height: 1.2; }
+.problem-option span { color: var(--color-ink-2); font-size: var(--text-sm); }
+.problem-option small { align-self: end; padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); }
+.problem-option--selected { border-color: var(--color-signal); box-shadow: inset 4px 0 0 var(--color-signal); background: color-mix(in oklab, var(--color-signal) 8%, var(--color-paper-2)); }
+.selected-problem-brief { margin-top: var(--space-lg); padding: var(--space-lg); border-left: 4px solid var(--color-signal); background: var(--color-paper-2); }
+.selected-problem-brief > p { color: var(--color-signal); font-size: var(--text-xs); font-weight: 700; }
+.selected-problem-brief h4 { margin-top: var(--space-xs); color: var(--color-ink); font-family: var(--font-display); font-size: var(--text-xl); }
+.selected-problem-brief > div { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: var(--space-lg); margin-top: var(--space-lg); }
+.selected-problem-brief section { padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-ink-2); font-size: var(--text-sm); }
+.selected-problem-brief section > p { margin-top: var(--space-xs); }
+.selected-problem-brief ul { display: grid; gap: var(--space-xs); padding-left: var(--space-lg); margin: var(--space-xs) 0 0; }
+.selected-problem-brief li::marker { color: var(--color-signal); }
+.portal-fields { display: grid; gap: var(--space-lg); margin-top: var(--space-lg); }
+.portal-fields--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.portal-field { position: relative; display: grid; align-content: start; gap: var(--space-xs); min-width: 0; }
+.portal-field > span { font-weight: 700; }
+.portal-field > small:not(.portal-count) { min-height: 2.5em; color: var(--color-muted); font-size: var(--text-xs); }
+.portal-field--wide { grid-column: 1 / -1; }
+.portal-field textarea { min-height: 8rem; resize: vertical; }
+.portal-count { justify-self: end; color: var(--color-muted); font-size: .7rem; }
+.portal-actions { position: sticky; bottom: 0; z-index: var(--z-raised); display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-sm); padding: var(--space-md); border: var(--rule-hair) solid var(--color-rule); background: color-mix(in oklab, var(--color-paper-2) 94%, transparent); backdrop-filter: blur(10px); }
+.portal-actions p { margin-right: auto; color: var(--color-muted); font-size: var(--text-xs); }
+
 @media (max-width: 60rem) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); min-height: auto; padding-block: var(--space-3xl); }
   .hero-bottom { grid-template-columns: minmax(0, 1fr); }
@@ -229,6 +285,10 @@ body { min-width: 0; }
   .event-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .prize-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .portal-layout { grid-template-columns: minmax(0, 1fr); }
+  .portal-team-panel { position: static; min-height: 0; }
+  .portal-team-panel dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .selected-problem-brief > div { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 40rem) {
   .hero-title { font-size: clamp(3.75rem, 18vw, 5.5rem); }
@@ -250,4 +310,11 @@ body { min-width: 0; }
   .payment-heading-row { align-items: stretch; flex-direction: column; }
   .registration-fee { width: 100%; text-align: left; }
   .prize-grid, .sponsor-strip, .coordinator-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .portal-login { grid-template-columns: minmax(0, 1fr); min-height: auto; padding-block: var(--space-xl); }
+  .portal-layout { padding-block: var(--space-lg) var(--space-2xl); }
+  .portal-team-panel dl, .problem-grid, .portal-fields--two { grid-template-columns: minmax(0, 1fr); }
+  .problem-option { min-height: 0; }
+  .portal-actions { align-items: stretch; }
+  .portal-actions p { width: 100%; }
+  .portal-actions .button { width: 100%; }
 }

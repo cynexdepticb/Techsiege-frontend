@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FEST } from "@/lib/events";
+
+const PARTICIPANT_AUTH_EVENT = "participant-auth-changed";
 
 const navLinks = [
   { label: "Events", href: "/#events" },
@@ -33,7 +35,25 @@ const hamburger = (
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [participantLoggedIn, setParticipantLoggedIn] = useState(false);
   const [festName, festYear] = FEST.name.split(" ");
+
+  useEffect(() => {
+    async function refreshParticipantSession() {
+      try {
+        const response = await fetch("/api/participant/profile", { cache: "no-store" });
+        setParticipantLoggedIn(response.ok);
+      } catch {
+        setParticipantLoggedIn(false);
+      }
+    }
+
+    void refreshParticipantSession();
+    window.addEventListener(PARTICIPANT_AUTH_EVENT, refreshParticipantSession);
+    return () => window.removeEventListener(PARTICIPANT_AUTH_EVENT, refreshParticipantSession);
+  }, []);
+
+  const participantLabel = participantLoggedIn ? "Project workspace" : "Participant login";
 
   return (
     <header className="site-header sticky top-0 z-sticky-nav" aria-label="Main navigation">
@@ -49,9 +69,9 @@ export default function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <a href="/#schedule" className="button button--nav">
-            View schedule
-          </a>
+          <Link href="/participant" className="button button--nav">
+            {participantLabel}
+          </Link>
         </div>
 
         {/* Mobile: hamburger + schedule link */}
@@ -82,9 +102,9 @@ export default function SiteHeader() {
               hamburger
             )}
           </button>
-          <a href="/#schedule" className="button button--nav">
-            View schedule
-          </a>
+          <Link href="/participant" className="button button--nav">
+            {participantLabel}
+          </Link>
         </div>
 
         {/* Mobile overlay menu */}
@@ -103,13 +123,13 @@ export default function SiteHeader() {
               {link.label}
             </Link>
           ))}
-          <a
-            href="/#schedule"
+          <Link
+            href="/participant"
             className="button"
             onClick={() => setOpen(false)}
           >
-            View schedule
-          </a>
+            {participantLabel}
+          </Link>
         </div>
       </nav>
     </header>
