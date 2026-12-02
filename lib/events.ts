@@ -89,14 +89,14 @@ export const FEST: FestDefinition = {
     { id: "day-2", label: "Day 2", date: "5 Dec", entries: [{ time: "10:30 AM", eventId: "ctf", activity: "CTF arena" }, { time: "10:30 AM", eventId: "circuit-breaker", activity: "Circuit Breaker arena" }, { time: "10:30 AM", eventId: "crack-the-code", activity: "Crack the Code arena" }, { time: "10:30 AM", eventId: "e-sports", activity: "E-sports arena" }] },
   ],
   faq: [
-    { question: "Can I join multiple events?", answer: "Registration is closed for all events. If you already registered for multiple events, check the schedule for overlaps." },
-    { question: "Can students from other colleges participate?", answer: "Students from other colleges who already registered can participate. Registration is now closed." },
+    { question: "Can I join multiple events?", answer: "Registration is currently open only for E-sports. If you already registered for another event, check the schedule for overlaps before registering." },
+    { question: "Can students from other colleges participate?", answer: "Yes. E-sports registration is open to eligible students from other colleges." },
     { question: "Is accommodation provided?", answer: "Accommodation is limited and allocated on a priority basis. Please contact the organisers for availability and further details." },
     { question: "Will there be certificates?", answer: "Yes. Certificates will be provided to participants." },
     { question: "What should I bring?", answer: "Bring your college ID card, laptop, charger, and any other essentials you need to work through the event without interruption." },
-    { question: "What if I do not have a team?", answer: "Team registration is closed for this edition." },
+    { question: "What if I do not have a team?", answer: "E-sports requires a registered team of 2–4 members." },
     { question: "Are refreshments provided?", answer: "Yes. Refreshments will be provided during the fest." },
-    { question: "How do I pay?", answer: "Registration is closed. For questions about an existing payment, contact the organizers." },
+    { question: "How do I pay?", answer: "For E-sports, pay the ₹200 team fee using the registration-page QR code and upload the payment receipt." },
   ],
 };
 
@@ -273,7 +273,7 @@ export const EVENTS: EventDefinition[] = [
     maxTeamSize: 4,
     fee: "₹200 per team",
     prize: "₹5,000",
-    status: "closed",
+    status: "open",
     rules: [],
     judgingCriteria: [],
     timeline: [],
