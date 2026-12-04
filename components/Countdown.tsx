@@ -9,14 +9,16 @@ function pad(n: number) {
 
 export default function Countdown() {
   const [time, setTime] = useState({ d: 0, h: 0, m: 0, s: 0 });
+  const [phase, setPhase] = useState<"countdown" | "live" | "complete">("countdown");
 
   useEffect(() => {
     const tick = () => {
       const diff = +new Date(FEST.startDate) - Date.now();
       if (diff <= 0) {
-        setTime({ d: 0, h: 0, m: 0, s: 0 });
+        setPhase(Date.now() < +new Date(FEST.endDate) ? "live" : "complete");
         return;
       }
+      setPhase("countdown");
       setTime({
         d: Math.floor(diff / 86400000),
         h: Math.floor((diff % 86400000) / 3600000),
@@ -28,6 +30,22 @@ export default function Countdown() {
     const timer = setInterval(tick, 1000);
     return () => clearInterval(timer);
   }, []);
+
+  if (phase !== "countdown") {
+    return (
+      <div className="countdown countdown--event-status" role="status" aria-live="polite">
+        <span className="countdown-status-dot" aria-hidden="true" />
+        <div>
+          <p className="countdown-status-label">
+            {phase === "live" ? "Hackathon is live" : "Hackathon complete"}
+          </p>
+          <p className="countdown-status-message">
+            {phase === "live" ? "Build. Test. Present." : "Thank you to every team that built with us."}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="countdown">
