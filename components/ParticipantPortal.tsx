@@ -71,6 +71,10 @@ const EMPTY_PROJECT: Project = {
   priorWorkDeclaration: "",
 };
 
+function parseTechStack(value: string) {
+  return value.split(",").map((item) => item.trim()).filter(Boolean).slice(0, 20);
+}
+
 const TRACK_NAMES: Record<string, string> = {
   "agentic-ai": "Agentic AI & Automation",
   cybersecurity: "Cybersecurity & Digital Trust",
@@ -82,6 +86,7 @@ const TRACK_NAMES: Record<string, string> = {
 export default function ParticipantPortal() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [project, setProject] = useState<Project>(EMPTY_PROJECT);
+  const [techStackInput, setTechStackInput] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState<"login" | "save" | "submit" | "logout" | null>(null);
   const [message, setMessage] = useState("");
@@ -100,6 +105,7 @@ export default function ParticipantPortal() {
       if (!response.ok || !data.ok) throw new Error(data.message ?? "Could not load your project workspace.");
       setProfile(data);
       setProject(data.project ?? EMPTY_PROJECT);
+      setTechStackInput(data.project?.techStack?.join(", ") ?? "");
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not load your project workspace.");
     } finally {
@@ -137,12 +143,13 @@ export default function ParticipantPortal() {
       const response = await fetch("/api/participant/project", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...project, submit }),
+        body: JSON.stringify({ ...project, techStack: parseTechStack(techStackInput), submit }),
       });
       const data = await response.json();
-      if (!response.ok || !data.ok) throw new Error(data.message ?? "Could not save the project details.");
+      if (!response.ok || !data.ok) throw new Error(formatApiError(data, "Could not save the project details."));
       setProfile(data);
       setProject(data.project);
+      setTechStackInput(data.project?.techStack?.join(", ") ?? "");
       setMessage(data.message);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not save the project details.");
@@ -156,6 +163,7 @@ export default function ParticipantPortal() {
     await fetch("/api/participant/logout", { method: "POST" });
     setProfile(null);
     setProject(EMPTY_PROJECT);
+    setTechStackInput("");
     setMessage("");
     setError("");
     window.dispatchEvent(new Event("participant-auth-changed"));
@@ -232,7 +240,7 @@ export default function ParticipantPortal() {
         <section className="portal-section" aria-labelledby="build-heading">
           <div className="portal-section-heading"><span>3</span><div><h3 id="build-heading">Technical approach</h3><p>Describe how the prototype works and what it depends on.</p></div></div>
           <div className="portal-fields portal-fields--two">
-            <Field label="Technology stack" required help="Comma-separated, for example Next.js, FastAPI, PostgreSQL, Qwen." value={project.techStack.join(", ")} onChange={(value) => setProject({ ...project, techStack: value.split(",").map((item) => item.trim()).filter(Boolean).slice(0, 20) })} maxLength={500} wide />
+            <Field label="Technology stack" required help="Comma-separated, for example Next.js, FastAPI, PostgreSQL, Qwen." value={techStackInput} onChange={(value) => { setTechStackInput(value); setProject({ ...project, techStack: parseTechStack(value) }); }} maxLength={500} wide />
             <Field label="Architecture and data flow" required value={project.architecture} onChange={(value) => setProject({ ...project, architecture: value })} multiline maxLength={3000} wide />
             <Field label="Datasets and APIs" value={project.dataAndApis} onChange={(value) => setProject({ ...project, dataAndApis: value })} multiline maxLength={2000} />
             <Field label="AI or model usage" help="Name models, prompts, agents, guardrails, and where human review happens." value={project.aiUsage} onChange={(value) => setProject({ ...project, aiUsage: value })} multiline maxLength={2000} />
@@ -262,6 +270,13 @@ export default function ParticipantPortal() {
       </main>
     </div>
   );
+}
+
+function formatApiError(data: { message?: string; errors?: Array<{ path?: string; message?: string }> }, fallback: string) {
+  if (Array.isArray(data.errors) && data.errors.length > 0) {
+    return data.errors.map((error) => `${error.path || "Field"}: ${error.message || "Invalid value"}`).join(" ");
+  }
+  return data.message || fallback;
 }
 
 function LoginForm({ login, busy, error }: { login: (event: FormEvent<HTMLFormElement>) => void; busy: boolean; error: string }) {
